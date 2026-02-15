@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche Révision - Architecture des Ordinateurs</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: #eee;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container { max-width: 1200px; margin: 0 auto; width: 100%; }
+        
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #f39c12, #e74c3c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+        
+        /* Table des matières */
+        .toc {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .toc h2 { color: #f39c12; margin-bottom: 15px; font-size: 1.3rem; }
+        
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+        
+        .toc-section {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .toc-section h3 { color: #f39c12; font-size: 0.9rem; margin-bottom: 8px; }
+        .toc-section ul { list-style: none; }
+        .toc-section li { margin: 4px 0; }
+        .toc-section a { color: #aaa; text-decoration: none; font-size: 0.8rem; }
+        .toc-section a:hover { color: #f39c12; }
+        
+        /* Sections */
+        section {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 4px solid #f39c12;
+        }
+        
+        section.cpu { border-left-color: #e74c3c; }
+        section.memory { border-left-color: #3498db; }
+        section.io { border-left-color: #27ae60; }
+        section.bus { border-left-color: #9b59b6; }
+        section.network { border-left-color: #1abc9c; }
+        section.code { border-left-color: #e67e22; }
+        section.security { border-left-color: #c0392b; }
+        
+        h2 { color: #f39c12; margin-bottom: 20px; font-size: 1.4rem; display: flex; align-items: center; gap: 10px; }
+        h3 { color: #e67e22; margin: 20px 0 12px; font-size: 1.1rem; }
+        h4 { color: #3498db; margin: 15px 0 8px; font-size: 1rem; }
+        p { margin: 10px 0; }
+        
+        /* Grilles */
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin: 15px 0; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 15px 0; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 15px 0; }
+        
+        /* Cards */
+        .card {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .card h4 { margin-top: 0; color: #f39c12; }
+        .card-red { border-left: 3px solid #e74c3c; }
+        .card-blue { border-left: 3px solid #3498db; }
+        .card-green { border-left: 3px solid #27ae60; }
+        .card-yellow { border-left: 3px solid #f39c12; }
+        .card-purple { border-left: 3px solid #9b59b6; }
+        
+        /* Tableaux */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            display: block;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        table thead, table tbody, table tr { display: table; width: 100%; table-layout: fixed; }
+        th, td { padding: 10px; text-align: left; border: 1px solid rgba(255,255,255,0.1); }
+        th { background: rgba(243, 156, 18, 0.2); color: #f39c12; font-weight: 600; }
+        tr:nth-child(even) { background: rgba(255,255,255,0.03); }
+        
+        /* Boxes */
+        .definition {
+            background: rgba(52, 152, 219, 0.15);
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .important {
+            background: rgba(231, 76, 60, 0.15);
+            border-left: 4px solid #e74c3c;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .tip {
+            background: rgba(46, 204, 113, 0.15);
+            border-left: 4px solid #27ae60;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .exam-box {
+            background: rgba(155, 89, 182, 0.15);
+            border-left: 4px solid #9b59b6;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        /* Schémas ASCII */
+        .schema {
+            background: #0d1117;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            white-space: pre;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            line-height: 1.4;
+            font-size: 0.85rem;
+        }
+        
+        code {
+            background: rgba(0,0,0,0.4);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.85rem;
+            color: #f39c12;
+        }
+        
+        ul, ol { margin: 10px 0 10px 25px; }
+        li { margin: 5px 0; }
+        
+        /* Couches colorées */
+        .layer-app { background: rgba(155, 89, 182, 0.3); }
+        .layer-os { background: rgba(52, 152, 219, 0.3); }
+        .layer-machine { background: rgba(46, 204, 113, 0.3); }
+        .layer-micro { background: rgba(241, 196, 15, 0.3); }
+        .layer-phys { background: rgba(231, 76, 60, 0.3); }
+        
+        footer { text-align: center; padding: 30px; color: #666; font-size: 0.85rem; }
+        
+        @media print {
+            body { background: white; color: black; }
+            section { border: 1px solid #ccc; page-break-inside: avoid; }
+            .schema { background: #f5f5f5; }
+        }
+        
+        @media (max-width: 1024px) {
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .grid-3 { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            h1 { font-size: 1.5rem; }
+            .toc-grid { grid-template-columns: 1fr 1fr; }
+            section { padding: 15px; }
+            h2 { font-size: 1.2rem; }
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .schema { font-size: 0.7rem; padding: 12px; }
+            table { font-size: 0.8rem; }
+        }
+        
+        @media (max-width: 480px) {
+            body { padding: 8px; }
+            h1 { font-size: 1.3rem; }
+            .toc-grid { grid-template-columns: 1fr; }
+            section { padding: 12px; }
+            .schema { font-size: 0.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🖥️ Architecture des Ordinateurs</h1>
+        <p class="subtitle">Fiche de révision complète | J.M. Perronne</p>
+        
+        <!-- TABLE DES MATIÈRES -->
+        <nav class="toc">
+            <h2>📑 Sommaire</h2>
+            <div class="toc-grid">
+                <div class="toc-section">
+                    <h3>📜 Fondamentaux</h3>
+                    <ul>
+                        <li><a href="#histoire">1. Histoire</a></li>
+                        <li><a href="#couches">2. Machine multicouches</a></li>
+                        <li><a href="#structure">3. Structure logique</a></li>
+                    </ul>
+                </div>
+                <div class="toc-section">
+                    <h3>🔴 Processeur</h3>
+                    <ul>
+                        <li><a href="#cpu">4. Microprocesseur</a></li>
+                        <li><a href="#registres">5. Registres</a></li>
+                        <li><a href="#cycle">6. Cycle instruction</a></li>
+                        <li><a href="#parallelisme">7. Parallélisme</a></li>
+                    </ul>
+                </div>
+                <div class="toc-section">
+                    <h3>🔵 Mémoire</h3>
+                    <ul>
+                        <li><a href="#memoire">8. Hiérarchie</a></li>
+                        <li><a href="#ram-rom">9. RAM & ROM</a></li>
+                        <li><a href="#stockage">10. Stockage</a></li>
+                    </ul>
+                </div>
+                <div class="toc-section">
+                    <h3>🟢 E/S & Bus</h3>
+                    <ul>
+                        <li><a href="#es">11. Entrées/Sorties</a></li>
+                        <li><a href="#bus">12. Bus</a></li>
+                        <li><a href="#peripheriques">13. Périphériques</a></li>
+                    </ul>
+                </div>
+                <div class="toc-section">
+                    <h3>🟠 Codage</h3>
+                    <ul>
+                        <li><a href="#caracteres">14. Caractères</a></li>
+                        <li><a href="#nombres">15. Nombres</a></li>
+                        <li><a href="#flottants">16. Virgule flottante</a></li>
+                    </ul>
+                </div>
+                <div class="toc-section">
+                    <h3>🟣 Réseau & Sécu</h3>
+                    <ul>
+                        <li><a href="#reseau">17. Réseaux</a></li>
+                        <li><a href="#osi">18. Modèle OSI</a></li>
+                        <li><a href="#securite">19. Sécurité</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ==================== HISTOIRE ==================== -->
+        <section id="histoire">
+            <h2>📜 1. Histoire de l'informatique</h2>
+            
+            <h3>Les pionniers</h3>
+            <table>
+                <tr><th>Année</th><th>Inventeur</th><th>Machine</th><th>Innovation</th></tr>
+                <tr><td>1642</td><td>Blaise Pascal</td><td>Pascaline</td><td>Addition/soustraction mécanique</td></tr>
+                <tr><td>~1700</td><td>Leibnitz</td><td>-</td><td>Multiplication/division</td></tr>
+                <tr><td>~1830</td><td>Charles Babbage</td><td>Machine analytique</td><td>Premier programme (Ada Lovelace)</td></tr>
+                <tr><td>1938</td><td>Konrad Zuse</td><td>Z3</td><td>Premier ordinateur binaire</td></tr>
+                <tr><td>1944</td><td>Howard Aiken (IBM)</td><td>Mark I</td><td>17m de long, 5× plus rapide</td></tr>
+            </table>
+            
+            <h3>Générations d'ordinateurs</h3>
+            <table>
+                <tr><th>Génération</th><th>Période</th><th>Technologie</th><th>Exemple</th></tr>
+                <tr><td>1ère</td><td>1946-1955</td><td>Tubes à vide (lampes)</td><td>ENIAC (30 tonnes, 140 kW)</td></tr>
+                <tr><td>2ème</td><td>1955-1965</td><td>Transistors</td><td>PDP-1, IBM 7030</td></tr>
+                <tr><td>3ème</td><td>1965-1980</td><td>Circuits intégrés</td><td>IBM 360, PDP-11</td></tr>
+                <tr><td>4ème</td><td>1980-...</td><td>VLSI (millions de transistors)</td><td>PC personnels</td></tr>
+            </table>
+            
+            <div class="tip">
+                <strong>💡 Loi de Moore :</strong> On peut placer 4× plus de transistors sur une puce tous les 3 ans.
+            </div>
+            
+            <div class="exam-box">
+                <strong>📌 Le Bug :</strong> Premier "bug" informatique = un insecte dans les lampes de l'ENIAC qui a créé un court-circuit !
+            </div>
+        </section>
+
+        <!-- ==================== COUCHES ==================== -->
+        <section id="couches">
+            <h2>📊 2. Machine Multicouches</h2>
+            
+            <div class="definition">
+                <strong>📌 Machine virtuelle :</strong> Association d'un matériel et d'un langage. Chaque niveau n'a pas besoin de connaître les niveaux inférieurs.
+            </div>
+            
+            <h3>Les 6 couches des ordinateurs</h3>
+            <table>
+                <tr><th>Niveau</th><th>Couche</th><th>Traitement</th><th>Description</th></tr>
+                <tr class="layer-app"><td>5</td><td>Langages d'application</td><td>Compilation</td><td>C, C++, Python, Java...</td></tr>
+                <tr class="layer-app"><td>4</td><td>Langage d'assemblage</td><td>Assemblage</td><td>Langage symbolique</td></tr>
+                <tr class="layer-os"><td>3</td><td>Système d'exploitation</td><td>Interprétation partielle</td><td>Mémoire virtuelle, E/S, fichiers</td></tr>
+                <tr class="layer-machine"><td>2</td><td>Machine traditionnelle</td><td>Interprétation</td><td>Langage machine (visible utilisateur)</td></tr>
+                <tr class="layer-micro"><td>1</td><td>Microprogrammée</td><td>Microprogramme</td><td>Contrôle des composants logiques</td></tr>
+                <tr class="layer-phys"><td>0</td><td>Physique</td><td>Matériel</td><td>Portes logiques, circuits, bus</td></tr>
+            </table>
+            
+            <h3>Traduction vs Interprétation</h3>
+            <div class="grid-2">
+                <div class="card card-blue">
+                    <h4>Traduction (Compilation)</h4>
+                    <p>Programme L2 → Programme L1</p>
+                    <p>Exécution du programme traduit</p>
+                    <p>Ex: Compilateur C, Assembleur</p>
+                </div>
+                <div class="card card-green">
+                    <h4>Interprétation</h4>
+                    <p>Programme L1 examine chaque instruction L2</p>
+                    <p>Exécute directement les instructions L1</p>
+                    <p>Ex: Microprogramme, Python</p>
+                </div>
+            </div>
+            
+            <h3>CISC vs RISC</h3>
+            <div class="grid-2">
+                <div class="card card-red">
+                    <h4>CISC</h4>
+                    <p><strong>Complex Instruction Set Computer</strong></p>
+                    <p>Jeu d'instructions complexe</p>
+                    <p>Instructions de longueur variable</p>
+                    <p>Ex: x86, Intel</p>
+                </div>
+                <div class="card card-green">
+                    <h4>RISC</h4>
+                    <p><strong>Reduced Instruction Set Computer</strong></p>
+                    <p>Jeu d'instructions réduit</p>
+                    <p>Instructions de longueur fixe</p>
+                    <p>Ex: ARM, MIPS</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STRUCTURE ==================== -->
+        <section id="structure">
+            <h2>🏗️ 3. Structure Logique d'un Ordinateur</h2>
+            
+            <div class="schema">
+┌─────────────────────────────────────────────────────────┐
+│                    UNITÉ CENTRALE                       │
+│  ┌──────────────────┐    ┌──────────────────────────┐  │
+│  │ Unité de Commande│    │           UAL            │  │
+│  │   (décodage)     │    │ (Unité Arithmétique et   │  │
+│  └──────────────────┘    │       Logique)           │  │
+│                          └──────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │              REGISTRES (CO, RI, ACC, SP...)      │  │
+│  └──────────────────────────────────────────────────┘  │
+└────────────────────────┬────────────────────────────────┘
+                         │
+═════════════════════════╪════════════════════════════════
+                      B U S
+═════════════════════════╪════════════════════════════════
+         │               │               │
+    ┌────┴────┐     ┌────┴────┐     ┌────┴────┐
+    │ MÉMOIRE │     │ DISQUE  │     │IMPRIMANTE│
+    │PRINCIPALE│     │  DUR    │     │         │
+    └─────────┘     └─────────┘     └─────────┘</div>
+
+            <h3>Composants principaux</h3>
+            <div class="grid-3">
+                <div class="card card-red">
+                    <h4>🧠 UC (CPU)</h4>
+                    <p>Cerveau de l'ordinateur</p>
+                    <p>Exécute les programmes</p>
+                </div>
+                <div class="card card-blue">
+                    <h4>💾 Mémoire</h4>
+                    <p>Stocke programmes et données</p>
+                    <p>Accès rapide</p>
+                </div>
+                <div class="card card-green">
+                    <h4>🔌 E/S</h4>
+                    <p>Communication extérieure</p>
+                    <p>Périphériques</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CPU ==================== -->
+        <section id="cpu" class="cpu">
+            <h2>🔴 4. Le Microprocesseur</h2>
+            
+            <div class="definition">
+                <strong>📌 UC (Unité Centrale) :</strong> Exécute les programmes stockés en mémoire en chargeant, décodant et exécutant les instructions une par une.
+            </div>
+            
+            <h3>Composants de l'UC</h3>
+            <div class="grid-2">
+                <div class="card">
+                    <h4>Unité de Commande</h4>
+                    <p>Charge et décode les instructions</p>
+                </div>
+                <div class="card">
+                    <h4>UAL</h4>
+                    <p>Opérations arithmétiques (+, -, ×, ÷) et logiques (ET, OU, NON)</p>
+                </div>
+                <div class="card">
+                    <h4>Registres</h4>
+                    <p>Stockage temporaire ultra-rapide</p>
+                </div>
+                <div class="card">
+                    <h4>Horloge</h4>
+                    <p>Cadence le fonctionnement</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== REGISTRES ==================== -->
+        <section id="registres" class="cpu">
+            <h2>🔴 5. Les Registres</h2>
+            
+            <table>
+                <tr><th>Registre</th><th>Nom</th><th>Rôle</th></tr>
+                <tr><td><code>CO (PC)</code></td><td>Compteur Ordinal</td><td>Adresse de la prochaine instruction</td></tr>
+                <tr><td><code>RI</code></td><td>Registre d'Instruction</td><td>Contient l'instruction en cours</td></tr>
+                <tr><td><code>PSW</code></td><td>Registre d'État (Flags)</td><td>Carry, Zero, Overflow...</td></tr>
+                <tr><td><code>SP</code></td><td>Stack Pointer</td><td>Pointeur de pile (LIFO)</td></tr>
+                <tr><td><code>ACC</code></td><td>Accumulateur</td><td>Résultat des opérations ALU</td></tr>
+                <tr><td><code>RA</code></td><td>Registre Adresse</td><td>Tampon d'adresse mémoire</td></tr>
+                <tr><td><code>RM</code></td><td>Registre Données</td><td>Tampon de données</td></tr>
+            </table>
+            
+            <h3>Format d'une instruction</h3>
+            <div class="schema">
+┌──────────────────┬────────────────────────────┐
+│  CODE OPÉRATION  │      CHAMP OPÉRANDE        │
+│   (action)       │   (données ou adresse)     │
+└──────────────────┴────────────────────────────┘
+
+Exemples:
+ADD R1, R2    → Additionne R1 et R2
+MOV [100], R3 → Copie R3 à l'adresse 100
+JMP 200       → Saute à l'adresse 200</div>
+        </section>
+
+        <!-- ==================== CYCLE ==================== -->
+        <section id="cycle" class="cpu">
+            <h2>🔴 6. Cycle d'Exécution</h2>
+            
+            <h3>Les 7 étapes</h3>
+            <div class="schema">
+┌───────────────────────────────────────────────────────┐
+│  1. FETCH   │ Chargement instruction depuis mémoire   │
+│             │ → dans Registre d'Instruction (RI)      │
+├─────────────┼─────────────────────────────────────────┤
+│  2. UPDATE  │ Modification du Compteur Ordinal (CO)   │
+│             │ → pointe sur instruction suivante       │
+├─────────────┼─────────────────────────────────────────┤
+│  3. DECODE  │ Décodage de l'instruction               │
+│             │ → Unité de Commande                     │
+├─────────────┼─────────────────────────────────────────┤
+│  4. LOCATE  │ Localisation des données en mémoire     │
+│             │ (si nécessaire)                         │
+├─────────────┼─────────────────────────────────────────┤
+│  5. LOAD    │ Chargement des données                  │
+│             │ → dans registres internes               │
+├─────────────┼─────────────────────────────────────────┤
+│  6. EXECUTE │ Exécution de l'instruction              │
+│             │ → UAL effectue l'opération              │
+├─────────────┼─────────────────────────────────────────┤
+│  7. STORE   │ Stockage des résultats                  │
+│             │ → en mémoire ou registre                │
+└─────────────┴─────────────────────────────────────────┘
+                         ↓
+              Retour à l'étape 1</div>
+        </section>
+
+        <!-- ==================== PARALLÉLISME ==================== -->
+        <section id="parallelisme" class="cpu">
+            <h2>🔴 7. Parallélisme</h2>
+            
+            <h3>Types de machines parallèles</h3>
+            <table>
+                <tr><th>Type</th><th>Flux instructions</th><th>Flux données</th><th>Description</th></tr>
+                <tr><td>Simple</td><td>1</td><td>1</td><td>Machine classique</td></tr>
+                <tr><td>Pipeline</td><td>1/n</td><td>1</td><td>Chevauchement des étapes</td></tr>
+                <tr><td>Vectorielle (SIMD)</td><td>1</td><td>n</td><td>Même instruction sur plusieurs données</td></tr>
+                <tr><td>Multiprocesseur (MIMD)</td><td>n</td><td>n</td><td>Plusieurs processeurs indépendants</td></tr>
+            </table>
+            
+            <h3>Pipeline - 5 étages</h3>
+            <div class="schema">
+Étages :  P1(Fetch) → P2(Decode) → P3(Calc@) → P4(Load) → P5(Execute)
+
+Temps:    t1   t2   t3   t4   t5   t6   t7   t8   t9
+─────────────────────────────────────────────────────
+P1 :      I1   I2   I3   I4   I5   I6   I7   I8   I9
+P2 :       -   I1   I2   I3   I4   I5   I6   I7   I8
+P3 :       -    -   I1   I2   I3   I4   I5   I6   I7
+P4 :       -    -    -   I1   I2   I3   I4   I5   I6
+P5 :       -    -    -    -   I1   I2   I3   I4   I5
+
+→ Après le remplissage initial, 1 instruction terminée/cycle !</div>
+            
+            <div class="tip">
+                <strong>💡 Coprocesseurs :</strong> Processeurs spécialisés (arithmétique, graphique) qui déchargent le CPU principal.
+            </div>
+        </section>
+
+        <!-- ==================== MÉMOIRE ==================== -->
+        <section id="memoire" class="memory">
+            <h2>🔵 8. Hiérarchie Mémoire</h2>
+            
+            <div class="schema">
+                        ▲ Plus rapide
+                        │ Plus cher
+                        │ Plus petit
+              ┌─────────┴─────────┐
+              │    REGISTRES      │  ← Dans le CPU
+              │    (quelques ns)  │
+              └─────────┬─────────┘
+              ┌─────────┴─────────┐
+              │  CACHE (L1/L2/L3) │  ← SRAM
+              │   (quelques ns)   │
+              └─────────┬─────────┘
+              ┌─────────┴─────────┐
+              │  MÉMOIRE CENTRALE │  ← DRAM
+              │   (dizaines ns)   │
+              └─────────┬─────────┘
+              ┌─────────┴─────────┐
+              │  MÉMOIRE D'APPUI  │  ← Tampon
+              │                   │
+              └─────────┬─────────┘
+              ┌─────────┴─────────┐
+              │ MÉMOIRES DE MASSE │  ← Disques
+              │   (ms à secondes) │
+              └───────────────────┘
+                        │ Plus lent
+                        │ Moins cher
+                        ▼ Plus grand</div>
+            
+            <h3>Caractéristiques</h3>
+            <table>
+                <tr><th>Critère</th><th>Description</th></tr>
+                <tr><td>Capacité</td><td>Nombre d'informations stockables (kB, MB, GB)</td></tr>
+                <tr><td>Temps d'accès</td><td>Temps entre demande et obtention (ns à ms)</td></tr>
+                <tr><td>Débit</td><td>Nombre d'infos lues/écrites par seconde</td></tr>
+                <tr><td>Volatilité</td><td>Perte de données sans alimentation</td></tr>
+                <tr><td>Cycle mémoire</td><td>Temps entre deux accès successifs</td></tr>
+            </table>
+        </section>
+
+        <!-- ==================== RAM ROM ==================== -->
+        <section id="ram-rom" class="memory">
+            <h2>🔵 9. RAM & ROM</h2>
+            
+            <h3>Types de mémoires</h3>
+            <div class="schema">
+                    Mémoires à semi-conducteur
+                            │
+            ┌───────────────┴───────────────┐
+            │                               │
+      Mémoires vives                  Mémoires mortes
+          (RAM)                            (ROM)
+            │                               │
+     ┌──────┴──────┐              ┌─────────┼─────────┐
+     │             │              │         │         │
+   SRAM         DRAM            ROM      PROM      EPROM
+ (statique)  (dynamique)      (masque)  (1 fois)   (UV)
+                                                     │
+                                                  EEPROM
+                                              (électrique)</div>
+            
+            <h3>RAM - Random Access Memory</h3>
+            <div class="grid-2">
+                <div class="card card-blue">
+                    <h4>SRAM (Statique)</h4>
+                    <ul>
+                        <li>Bascules (flip-flops)</li>
+                        <li>Pas de rafraîchissement</li>
+                        <li>Très rapide (~10 ns)</li>
+                        <li>Coûteuse, faible intégration</li>
+                        <li>→ Utilisée pour le <strong>cache</strong></li>
+                    </ul>
+                </div>
+                <div class="card card-green">
+                    <h4>DRAM (Dynamique)</h4>
+                    <ul>
+                        <li>Condensateur + transistor</li>
+                        <li>Rafraîchissement périodique</li>
+                        <li>Plus lente (~50-70 ns)</li>
+                        <li>Moins chère, forte intégration</li>
+                        <li>→ Utilisée pour la <strong>RAM principale</strong></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>ROM - Read Only Memory</h3>
+            <table>
+                <tr><th>Type</th><th>Programmation</th><th>Effacement</th><th>Usage</th></tr>
+                <tr><td>ROM</td><td>Usine (masque)</td><td>Impossible</td><td>Grande série</td></tr>
+                <tr><td>PROM</td><td>1 fois (utilisateur)</td><td>Impossible</td><td>Prototypes</td></tr>
+                <tr><td>EPROM</td><td>Électrique</td><td>UV (15-20 min)</td><td>Développement</td></tr>
+                <tr><td>EEPROM</td><td>Électrique</td><td>Électrique</td><td>BIOS, firmware</td></tr>
+            </table>
+        </section>
+
+        <!-- ==================== STOCKAGE ==================== -->
+        <section id="stockage" class="memory">
+            <h2>🔵 10. Mémoires de Masse</h2>
+            
+            <h3>Disques durs magnétiques</h3>
+            <div class="schema">
+Structure d'un disque dur :
+
+              ┌───── Axe de rotation
+              │
+    ┌─────────┼─────────┐
+    │    ┌────┼────┐    │    Plateaux empilés
+    │    │    │    │    │
+    │    │    ●    │    │ ← Pistes concentriques
+    │    │         │    │
+    │    └─────────┘    │
+    └───────────────────┘
+              ↑
+         Têtes de lecture/écriture
+         sur bras mobile
+
+Termes clés :
+• Piste : cercle concentrique
+• Secteur : division d'une piste
+• Cylindre : pistes superposées (même position radiale)
+
+Temps d'accès = Temps de positionnement + Temps de latence</div>
+            
+            <h3>Supports optiques</h3>
+            <table>
+                <tr><th>Support</th><th>Capacité</th><th>Équivalent CD</th></tr>
+                <tr><td>CD</td><td>650 Mo</td><td>1</td></tr>
+                <tr><td>DVD simple couche</td><td>4.7 Go</td><td>7</td></tr>
+                <tr><td>DVD double couche</td><td>8.5 Go</td><td>13</td></tr>
+                <tr><td>DVD double face/couche</td><td>17 Go</td><td>26</td></tr>
+                <tr><td>Blu-ray</td><td>25-50 Go</td><td>~40-80</td></tr>
+            </table>
+            
+            <div class="definition">
+                <strong>📌 Principe CD/DVD :</strong> Spirale de micro-cuvettes. Le laser mesure la lumière réfléchie : cuvette = diffraction (0), pas de cuvette = réflexion (1).
+            </div>
+        </section>
+
+        <!-- ==================== E/S ==================== -->
+        <section id="es" class="io">
+            <h2>🟢 11. Entrées/Sorties</h2>
+            
+            <h3>Les 4 modes de gestion E/S</h3>
+            <table>
+                <tr><th>Mode</th><th>Principe</th><th>Avantage</th><th>Inconvénient</th></tr>
+                <tr>
+                    <td><strong>Polling</strong><br>(Attente active)</td>
+                    <td>CPU vérifie périodiquement la disponibilité</td>
+                    <td>Simple</td>
+                    <td>CPU perd son temps à attendre</td>
+                </tr>
+                <tr>
+                    <td><strong>Interruption</strong></td>
+                    <td>Périphérique signale sa disponibilité</td>
+                    <td>CPU libéré entre les E/S</td>
+                    <td>Gestion complexe, overhead</td>
+                </tr>
+                <tr>
+                    <td><strong>DMA</strong><br>(Direct Memory Access)</td>
+                    <td>Contrôleur DMA gère les transferts</td>
+                    <td>CPU très libéré</td>
+                    <td>Monopolise le bus</td>
+                </tr>
+                <tr>
+                    <td><strong>Canaux</strong></td>
+                    <td>Processeur E/S dédié (gros systèmes)</td>
+                    <td>Autonomie totale</td>
+                    <td>Coût, complexité</td>
+                </tr>
+            </table>
+            
+            <h3>DMA - 4 registres à initialiser</h3>
+            <ul>
+                <li><strong>Adresse de départ</strong> du buffer</li>
+                <li><strong>Taille</strong> du buffer</li>
+                <li><strong>Adresse du périphérique</strong></li>
+                <li><strong>Sens du transfert</strong> (lecture/écriture)</li>
+            </ul>
+        </section>
+
+        <!-- ==================== BUS ==================== -->
+        <section id="bus" class="bus">
+            <h2>🟣 12. Les Bus</h2>
+            
+            <div class="definition">
+                <strong>📌 Bus :</strong> Ensemble de fils interconnectant processeur, mémoire et périphériques. Composé de lignes d'adresses, de données et de contrôle.
+            </div>
+            
+            <h3>Évolution des architectures bus</h3>
+            <table>
+                <tr><th>Architecture</th><th>Période</th><th>Caractéristiques</th></tr>
+                <tr><td>ISA/EISA</td><td>1981-1993</td><td>Bus unique pour CPU et périphériques</td></tr>
+                <tr><td>PCI</td><td>1993-1998</td><td>Bus rapide (PCI) + bus lent (ISA)</td></tr>
+                <tr><td>AGP</td><td>1998-...</td><td>Liaison directe vidéo-mémoire</td></tr>
+                <tr><td>PCIe</td><td>2004-...</td><td>Liaisons série point-à-point</td></tr>
+            </table>
+            
+            <h3>Arbitrage de bus</h3>
+            <div class="tip">
+                <strong>💡 Arbitre de bus :</strong> En cas de conflit d'accès, la priorité est souvent donnée aux périphériques pour ne pas pénaliser les E/S.
+            </div>
+        </section>
+
+        <!-- ==================== PÉRIPHÉRIQUES ==================== -->
+        <section id="peripheriques" class="io">
+            <h2>🟢 13. Périphériques</h2>
+            
+            <h3>Écrans</h3>
+            <table>
+                <tr><th>Type</th><th>Technologie</th><th>Caractéristiques</th></tr>
+                <tr><td>CRT</td><td>Tube cathodique</td><td>Canon à électrons, phosphore, rafraîchissement 25-50 Hz</td></tr>
+                <tr><td>LCD Passif</td><td>Cristaux liquides</td><td>Matrice de fils, 1 point allumé/instant</td></tr>
+                <tr><td>LCD Actif (TFT)</td><td>Cristaux liquides</td><td>Matrice de transistors, chaque point adressable</td></tr>
+                <tr><td>Plasma</td><td>Ampoules néon miniatures</td><td>Pas de rafraîchissement, consomme beaucoup</td></tr>
+            </table>
+            
+            <h3>Imprimantes</h3>
+            <table>
+                <tr><th>Type</th><th>Principe</th></tr>
+                <tr><td>Matricielle</td><td>Aiguilles frappant un ruban encreur</td></tr>
+                <tr><td>Jet d'encre</td><td>Gouttelettes chargées électriquement</td></tr>
+                <tr><td>Laser</td><td>Tambour photosensible + toner + fusion thermique</td></tr>
+                <tr><td>Thermique</td><td>Transfert de cire ou sublimation</td></tr>
+            </table>
+            
+            <h3>Langages de description de pages</h3>
+            <div class="grid-2">
+                <div class="card">
+                    <h4>PostScript (Adobe, 1983)</h4>
+                    <p>Description des éléments et attributs d'une page</p>
+                </div>
+                <div class="card">
+                    <h4>PCL (HP)</h4>
+                    <p>Séquences binaires, codes ASCII</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CARACTÈRES ==================== -->
+        <section id="caracteres" class="code">
+            <h2>🟠 14. Codage des Caractères</h2>
+            
+            <h3>ASCII vs Unicode</h3>
+            <table>
+                <tr><th>Standard</th><th>Bits</th><th>Caractères</th><th>Détails</th></tr>
+                <tr><td>ASCII</td><td>7 bits</td><td>128</td><td>0-31: contrôle, 32-126: imprimables</td></tr>
+                <tr><td>ASCII étendu</td><td>8 bits</td><td>256</td><td>Extensions nationales</td></tr>
+                <tr><td>Unicode</td><td>16/32 bits</td><td>~140 000+</td><td>Tous les alphabets (compatible ASCII)</td></tr>
+            </table>
+            
+            <div class="exam-box">
+                <strong>📌 ASCII :</strong>
+                <ul>
+                    <li>0-31 : Caractères de contrôle (non affichables)</li>
+                    <li>32 : Espace</li>
+                    <li>48-57 : Chiffres 0-9</li>
+                    <li>65-90 : Lettres A-Z</li>
+                    <li>97-122 : Lettres a-z</li>
+                    <li>127 : DEL (contrôle)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ==================== NOMBRES ==================== -->
+        <section id="nombres" class="code">
+            <h2>🟠 15. Représentation des Nombres</h2>
+            
+            <div class="important">
+                <strong>⚠️ Précision finie :</strong> Sur une machine, l'espace de stockage est limité. Attention aux dépassements !
+            </div>
+            
+            <h3>Bases de numération</h3>
+            <div class="schema">
+Nombre 21 dans différentes bases :
+
+Base 10 (décimal) :  21 = 2×10¹ + 1×10⁰
+Base 2 (binaire)  :  10101 = 1×2⁴ + 0×2³ + 1×2² + 0×2¹ + 1×2⁰ = 16+4+1 = 21
+Base 16 (hexa)    :  15 = 1×16¹ + 5×16⁰ = 16+5 = 21</div>
+            
+            <h3>Représentation des entiers négatifs</h3>
+            <table>
+                <tr><th>Méthode</th><th>+6</th><th>-6</th><th>Principe</th></tr>
+                <tr><td>Signe + VA</td><td>0000 0110</td><td>1000 0110</td><td>Bit de poids fort = signe</td></tr>
+                <tr><td>Complément à 1</td><td>0000 0110</td><td>1111 1001</td><td>Inversion de tous les bits</td></tr>
+                <tr><td>Complément à 2</td><td>0000 0110</td><td>1111 1010</td><td>CA1 + 1 (le plus utilisé)</td></tr>
+            </table>
+            
+            <div class="tip">
+                <strong>💡 Complément à 2 :</strong> Méthode standard car elle permet d'utiliser le même additionneur pour + et -.
+            </div>
+        </section>
+
+        <!-- ==================== FLOTTANTS ==================== -->
+        <section id="flottants" class="code">
+            <h2>🟠 16. Virgule Flottante</h2>
+            
+            <div class="definition">
+                <strong>📌 Notation scientifique :</strong> N = M × 10<sup>E</sup> où M = mantisse et E = exposant.
+                <br>L'intervalle est déterminé par l'exposant, la précision par la mantisse.
+            </div>
+            
+            <h3>Format IEEE 754</h3>
+            <div class="schema">
+Simple précision (32 bits) :
+┌───┬────────────┬───────────────────────────┐
+│ S │  Exposant  │         Mantisse          │
+│ 1 │   8 bits   │         23 bits           │
+└───┴────────────┴───────────────────────────┘
+
+Double précision (64 bits) :
+┌───┬────────────────┬────────────────────────────────────────┐
+│ S │    Exposant    │               Mantisse                 │
+│ 1 │    11 bits     │               52 bits                  │
+└───┴────────────────┴────────────────────────────────────────┘
+
+S = Signe (0 = positif, 1 = négatif)
+Exposant = Code excédent (biais = 127 pour simple, 1023 pour double)
+Mantisse = Partie fractionnaire (bit caché = 1 implicite)</div>
+            
+            <h3>Valeurs spéciales</h3>
+            <table>
+                <tr><th>Valeur</th><th>Signe</th><th>Exposant</th><th>Mantisse</th></tr>
+                <tr><td>Zéro</td><td>+/-</td><td>0</td><td>0</td></tr>
+                <tr><td>Normalisé</td><td>+/-</td><td>0 &lt; E &lt; Max</td><td>quelconque</td></tr>
+                <tr><td>Dénormalisé</td><td>+/-</td><td>0</td><td>≠ 0</td></tr>
+                <tr><td>Infini</td><td>+/-</td><td>111...1</td><td>0</td></tr>
+                <tr><td>NaN</td><td>+/-</td><td>111...1</td><td>≠ 0</td></tr>
+            </table>
+        </section>
+
+        <!-- ==================== RÉSEAU ==================== -->
+        <section id="reseau" class="network">
+            <h2>🟣 17. Réseaux</h2>
+            
+            <h3>Classification par étendue</h3>
+            <div class="schema">
+PAN         LAN           MAN              WAN
+ │           │             │                │
+ ├───────────┼─────────────┼────────────────┤
+ 1m         100m          10km           1000km
+ │           │             │                │
+Personnel   Local       Métropole      International
+(Bluetooth) (Ethernet)  (Fibre)        (Internet)</div>
+            
+            <h3>Modes de transmission</h3>
+            <div class="grid-2">
+                <div class="card card-blue">
+                    <h4>Synchrone</h4>
+                    <p>Intervalles réguliers, sans discontinuité</p>
+                    <p>Horloge commune émetteur/récepteur</p>
+                    <p>Hauts débits</p>
+                </div>
+                <div class="card card-green">
+                    <h4>Asynchrone</h4>
+                    <p>Intervalles variables</p>
+                    <p>Bits Start/Stop pour synchronisation</p>
+                    <p>Plus flexible</p>
+                </div>
+            </div>
+            
+            <h3>Modes d'exploitation</h3>
+            <table>
+                <tr><th>Mode</th><th>Direction</th><th>Exemple</th></tr>
+                <tr><td>Simplex</td><td>A → B uniquement</td><td>Télévision</td></tr>
+                <tr><td>Half-Duplex</td><td>A ↔ B en alternance</td><td>Talkie-walkie</td></tr>
+                <tr><td>Full-Duplex</td><td>A ⇄ B simultané</td><td>Téléphone</td></tr>
+            </table>
+            
+            <h3>Topologies</h3>
+            <div class="grid-3">
+                <div class="card"><h4>Maillé</h4><p>Tous reliés entre eux</p></div>
+                <div class="card"><h4>Étoile</h4><p>Nœud central</p></div>
+                <div class="card"><h4>Arbre</h4><p>Hiérarchique</p></div>
+                <div class="card"><h4>Anneau</h4><p>Chaque nœud relié à 2 autres</p></div>
+                <div class="card"><h4>Bus</h4><p>Support partagé</p></div>
+                <div class="card"><h4>Hybride</h4><p>Combinaison</p></div>
+            </div>
+            
+            <h3>Commutations</h3>
+            <table>
+                <tr><th>Type</th><th>Principe</th><th>Exemple</th></tr>
+                <tr><td>Circuit</td><td>Connexion physique réservée</td><td>Téléphone classique</td></tr>
+                <tr><td>Message</td><td>Store & Forward complet</td><td>Email</td></tr>
+                <tr><td>Paquets</td><td>Message découpé, numéroté</td><td>Internet (TCP/IP)</td></tr>
+            </table>
+        </section>
+
+        <!-- ==================== OSI ==================== -->
+        <section id="osi" class="network">
+            <h2>🟣 18. Modèle OSI</h2>
+            
+            <h3>Les 7 couches</h3>
+            <table>
+                <tr><th>N°</th><th>Couche</th><th>Rôle</th><th>Protocoles</th></tr>
+                <tr class="layer-app"><td>7</td><td>Application</td><td>Interface utilisateur</td><td>HTTP, FTP, SMTP</td></tr>
+                <tr class="layer-app"><td>6</td><td>Présentation</td><td>Format, compression, chiffrement</td><td>SSL, JPEG</td></tr>
+                <tr class="layer-app"><td>5</td><td>Session</td><td>Connexion logique, dialogue</td><td>NetBIOS</td></tr>
+                <tr class="layer-os"><td>4</td><td>Transport</td><td>Fiabilité, segmentation, ports</td><td>TCP, UDP</td></tr>
+                <tr class="layer-machine"><td>3</td><td>Réseau</td><td>Routage, adressage IP</td><td>IP, ICMP</td></tr>
+                <tr class="layer-micro"><td>2</td><td>Liaison</td><td>Trames, accès réseau, MAC</td><td>Ethernet, HDLC</td></tr>
+                <tr class="layer-phys"><td>1</td><td>Physique</td><td>Bits, signaux, connecteurs</td><td>RS-232, RJ45</td></tr>
+            </table>
+        </section>
+
+        <!-- ==================== SÉCURITÉ ==================== -->
+        <section id="securite" class="security">
+            <h2>🔒 19. Sécurité Informatique</h2>
+            
+            <h3>Les 4 piliers de la sécurité</h3>
+            <div class="grid-2">
+                <div class="card card-red"><h4>Intégrité</h4><p>Données non altérées</p></div>
+                <div class="card card-blue"><h4>Confidentialité</h4><p>Accès autorisé uniquement</p></div>
+                <div class="card card-green"><h4>Disponibilité</h4><p>Ressources toujours accessibles</p></div>
+                <div class="card card-yellow"><h4>Authentification</h4><p>Identité vérifiée</p></div>
+            </div>
+            
+            <h3>Menaces et attaques</h3>
+            <table>
+                <tr><th>Type</th><th>Description</th></tr>
+                <tr><td>Force brute</td><td>Test de toutes les combinaisons</td></tr>
+                <tr><td>Dictionnaire</td><td>Test de mots courants</td></tr>
+                <tr><td>Keylogger</td><td>Enregistrement des frappes clavier</td></tr>
+                <tr><td>Phishing</td><td>Hameçonnage par email</td></tr>
+                <tr><td>Virus</td><td>Code malveillant dans un hôte</td></tr>
+                <tr><td>Ver</td><td>Virus se propageant par réseau</td></tr>
+                <tr><td>Cheval de Troie</td><td>Porte dérobée (backdoor)</td></tr>
+                <tr><td>Spyware</td><td>Collecte d'informations</td></tr>
+            </table>
+            
+            <h3>Protections</h3>
+            <ul>
+                <li><strong>Antivirus</strong> : Détecte et élimine les virus</li>
+                <li><strong>Pare-feu (Firewall)</strong> : Contrôle accès réseau (listes blanches/noires)</li>
+                <li><strong>RAID</strong> : Redondance des disques</li>
+                <li><strong>Sauvegardes</strong> : NAS, SAN</li>
+                <li><strong>Mot de passe fort</strong> : Complexe et renouvelé</li>
+            </ul>
+        </section>
+
+        <!-- ==================== RÉSUMÉ ==================== -->
+        <section style="border-left: 4px solid #f39c12;">
+            <h2>📝 Résumé Express - Checklist Examen</h2>
+            
+            <h3>🔴 Processeur</h3>
+            <table>
+                <tr><th>Concept</th><th>À retenir</th></tr>
+                <tr><td>Registres clés</td><td>CO (PC), RI, ACC, SP, PSW</td></tr>
+                <tr><td>Cycle</td><td>Fetch → Decode → Execute → Store</td></tr>
+                <tr><td>Pipeline</td><td>Chevauchement des étapes d'instructions</td></tr>
+                <tr><td>CISC vs RISC</td><td>Instructions complexes vs réduites</td></tr>
+            </table>
+            
+            <h3>🔵 Mémoire</h3>
+            <table>
+                <tr><th>Concept</th><th>À retenir</th></tr>
+                <tr><td>Hiérarchie</td><td>Registres → Cache → RAM → Disque</td></tr>
+                <tr><td>SRAM</td><td>Rapide, chère, cache</td></tr>
+                <tr><td>DRAM</td><td>Lente, peu chère, RAM principale</td></tr>
+                <tr><td>ROM types</td><td>ROM → PROM → EPROM → EEPROM</td></tr>
+            </table>
+            
+            <h3>🟢 E/S</h3>
+            <table>
+                <tr><th>Concept</th><th>À retenir</th></tr>
+                <tr><td>4 modes</td><td>Polling, Interruption, DMA, Canaux</td></tr>
+                <tr><td>DMA</td><td>4 registres : adresse, taille, périph, sens</td></tr>
+            </table>
+            
+            <h3>🟠 Codage</h3>
+            <table>
+                <tr><th>Concept</th><th>À retenir</th></tr>
+                <tr><td>ASCII</td><td>7 bits, 128 caractères</td></tr>
+                <tr><td>Complément à 2</td><td>Standard pour entiers signés</td></tr>
+                <tr><td>IEEE 754</td><td>Simple (32b) : 1+8+23 / Double (64b) : 1+11+52</td></tr>
+            </table>
+            
+            <h3>🟣 Réseau</h3>
+            <table>
+                <tr><th>Concept</th><th>À retenir</th></tr>
+                <tr><td>Étendue</td><td>PAN < LAN < MAN < WAN</td></tr>
+                <tr><td>Transmission</td><td>Simplex, Half-duplex, Full-duplex</td></tr>
+                <tr><td>OSI</td><td>7 couches : Physique → Application</td></tr>
+                <tr><td>Commutation</td><td>Circuit, Message, Paquets</td></tr>
+            </table>
+        </section>
+
+        <footer>
+            <p>📚 Fiche de révision - Architecture des Ordinateurs</p>
+            <p>J.M. Perronne | ENSISA</p>
+        </footer>
+    </div>
+</body>
+</html>
